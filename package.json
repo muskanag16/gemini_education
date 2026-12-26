@@ -1,0 +1,32 @@
+{
+  "name": "margaret-simulator",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "typecheck": "concurrently -g \"npm run typecheck -w server\" \"npm run typecheck -w client\"",
+    "test": "vitest run",
+    "scenarios": "tsx tests/scenarios/run.ts",
+    "scenarios:safety": "tsx tests/scenarios/runSafety.ts",
+    "scenarios:feedback": "tsx tests/scenarios/runFeedback.ts"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^9.2.5",
+    "jsdom": "^26.1.0",
+    "supertest": "^7.3.2",
+    "typescript": "5.9",
+    "vitest": "^4.1.12"
+  }
+}

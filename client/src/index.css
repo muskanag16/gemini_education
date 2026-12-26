@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 30rem) and (max-width: 63.99rem));
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --color-cream: #fbf7ef;
+  --color-linen: #f2ebdd;
+  --color-line: #ddd3c0;
+  --color-ink: #2f3a35;
+  --color-muted: #5b665f;
+  --color-sage: #4f6b57;
+  --color-sage-dark: #3d5545;
+  --color-sage-soft: #e2eadf;
+  --color-mist: #dfe8ee;
+  --color-blue: #3f6078;
+  --color-clay: #99452f;
+  --color-clay-soft: #f7e6df;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
